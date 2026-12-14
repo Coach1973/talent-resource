@@ -728,12 +728,28 @@ document.getElementById('brandTop').addEventListener('click', function (e) {
   });
 })();
 
-// 見證查詢預告
+// 見證查詢：讀 data/witness_index.json（姓名已遮蔽、不含原片）
 (function () {
   var f = document.getElementById('finder'), q = document.getElementById('q'), a = document.getElementById('ans');
+  var list = [], box = document.createElement('div');
+  box.id = 'wres'; box.style.cssText = 'display:grid;gap:14px;margin-top:16px';
+  a.parentNode.insertBefore(box, a.nextSibling);
+  fetch('data/witness_index.json?v=1').then(function (r) { return r.ok ? r.json() : []; }).then(function (d) { list = d || []; }).catch(function () {});
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function hay(w) { return [w.industry, (w.industry_tags || []).join(' '), w.chapter, w.topic, w.insight_summary, w.personal_story, w.result_highlight].join(' ').toLowerCase(); }
   f.addEventListener('submit', function (e) {
-    e.preventDefault(); var v = q.value.trim(); a.hidden = false;
-    a.textContent = v ? '「' + v + '」相關的同業與跨業見證，大樹教練會在深度專訪時當面為你查閱，並說明夥伴們得到的具體成果。' : '先輸入你的專業領域，例如「室內設計」。';
+    e.preventDefault(); var v = q.value.trim(); a.hidden = false; box.innerHTML = '';
+    if (!v) { a.textContent = '先輸入你的專業領域，例如「室內設計」。'; return; }
+    var kw = v.toLowerCase().split(/\s+/).filter(Boolean);
+    var hits = list.filter(function (w) { var h = hay(w); return kw.every(function (k) { return h.indexOf(k) > -1; }); });
+    if (!hits.length) { a.textContent = '「' + v + '」目前還沒有直接對應的見證，換個相近的說法試試；大樹教練也會在深度專訪時當面為你查閱。'; return; }
+    a.textContent = '找到 ' + hits.length + ' 則「' + v + '」相關見證' + (hits.length > 6 ? '，先列出前 6 則' : '') + '：';
+    box.innerHTML = hits.slice(0, 6).map(function (w) {
+      return '<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.6">' +
+        '<div style="color:var(--ink-2);font-size:16px">' + esc(w.industry) + '｜' + esc(w.date) + (w.chapter ? '・' + esc(w.chapter) : '') + (w.member ? '・' + esc(w.member) : '') + '</div>' +
+        '<div style="margin-top:6px"><b>核心觀念：</b>' + esc(w.insight_summary) + '</div>' +
+        (w.result_highlight ? '<div style="margin-top:6px"><b>具體成果：</b>' + esc(w.result_highlight) + '</div>' : '') + '</div>';
+    }).join('');
   });
 })();
 
