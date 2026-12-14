@@ -5,7 +5,7 @@
 <script>(function(w){var own=Object.prototype.hasOwnProperty;function make(){var m=new Map();var api={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m['delete'](String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());i=Number(i)>>>0;return i<a.length?a[i]:null}};function mine(p){return typeof p==='string'&&!own.call(api,p)&&p!=='length'&&!(p in Object.prototype)}return new Proxy({},{get:function(o,p){if(p==='length')return m.size;if(typeof p==='string'&&own.call(api,p))return api[p];if(mine(p)&&m.has(p))return m.get(p);return Reflect.get(o,p)},set:function(o,p,v){if(typeof p==='string'){m.set(p,String(v));return true}return Reflect.set(o,p,v)},has:function(o,p){return mine(p)&&m.has(p)||typeof p==='string'&&own.call(api,p)||p==='length'||p in o},deleteProperty:function(o,p){if(mine(p))m['delete'](p);else if(typeof p!=='string')delete o[p];return true},ownKeys:function(o){return Array.from(m.keys()).concat(Reflect.ownKeys(o))},getOwnPropertyDescriptor:function(o,p){if(mine(p)&&m.has(p))return{value:m.get(p),writable:true,enumerable:true,configurable:true};return Reflect.getOwnPropertyDescriptor(o,p)},defineProperty:function(o,p,d){if(typeof p!=='string')return Reflect.defineProperty(o,p,d);if('get' in d||'set' in d||d.configurable===false)return false;m.set(p,String(d.value));return true},preventExtensions:function(){return false}})}['localStorage','sessionStorage'].forEach(function(n){try{var s=w[n];s.length;return}catch(e){}try{var v=make();Object.defineProperty(w,n,{configurable:true,enumerable:true,get:function(){return v}})}catch(e){}});try{var c=document.currentScript;if(c&&c.parentNode)c.parentNode.removeChild(c)}catch(e){}})(window);</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>你有才華，我有資源｜大樹教練 線上 AI 商務團隊招募計畫</title>
-<meta name="description" content="大樹教練 27 年零負評口碑 × 186 位顧問師天團 × 477 則真實見證。參加 30 分鐘線上說明座談會，或直接預約 30 分鐘深度專訪。">
+<meta name="description" content="大樹教練出道 27 年零負評 × 186 位人才軍火庫 × 477 則真實見證。參加 30 分鐘線上說明座談會，或直接預約 30 分鐘深度專訪。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="你有才華，我有資源。｜線上 AI 商務團隊招募計畫">
 <meta property="og:description" content="就算你自認為是小人物，你依然是這個世界的大禮物。大樹教練發起的線上 AI 商務團隊招募計畫。">
@@ -214,6 +214,19 @@ figcaption{font-size:20px;color:var(--ink-2);margin-top:12px}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .cats a{font-size:20px;padding:6px 16px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;color:#6E4A0E;background:#FFF9EC}
 .cats a:hover{background:var(--gold)}
+.solo{font-family:var(--serif,inherit);font-size:clamp(26px,2.6vw,34px);font-weight:900;margin-top:10px}
+.proof-head{align-items:center}
+#wres{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;gap:12px;margin-top:16px}
+#wres details{background:#fff;border:1px solid var(--line);border-radius:14px}
+#wres summary{cursor:pointer;list-style:none;padding:14px 18px;font-size:20px;line-height:1.5}
+#wres summary::-webkit-details-marker{display:none}
+#wres summary b{display:block;font-size:21px}
+#wres summary span{color:var(--ink-2)}
+#wres details[open]{grid-column:1/-1;border-color:var(--gold)}
+#wres .wd{padding:0 18px 16px;font-size:20px;line-height:1.7}
+#wres .wd p{margin-top:8px}
+#wmore{grid-column:1/-1;justify-self:center}
+@media (max-width:700px){#wres{grid-template-columns:1fr}}
 
 #proof h2{font-size:clamp(30px,3.4vw,44px)}
 /* why */
@@ -339,7 +352,7 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
 <section class="hero" id="top" data-nav="首頁">
   <div class="wrap grid2">
     <div>
-      <p class="eyebrow"><span>大樹教練 <b>27</b> 年零負評口碑</span><span><b>186</b> 位顧問師天團</span><span><b>477</b> 則真實見證</span></p>
+      <p class="eyebrow"><span>大樹教練 <b>27</b> 年零負評口碑</span><span><b>186</b> 位人才軍火庫</span><span><b>477</b> 則真實見證</span></p>
       <h1>你有才華，<span class="l2">我有資源。</span></h1>
       <p class="sub">讓你的才華被看見，我們的存在，才能對世界產生更多貢獻。</p>
       <blockquote class="quote">
@@ -378,11 +391,12 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
 <section class="trust" id="trust" data-nav="為什麼是大樹">
   <div class="wrap">
     <p class="kicker">為什麼是大樹教練</p>
-    <h2 class="rise"><span class="num">27</span> 年（1999–2026）零負評，<span class="gd">每一位隊友我都親自聊過</span></h2>
+    <h2 class="rise">出道 <span class="num">27</span> 年，超過 <span class="num">6,000</span> 場演講零負評</h2>
+    <p class="solo gd">每一位隊友，我都親自聊過。</p>
     <div class="stats">
-      <div class="stat"><div class="big"><span data-count="27">27</span><small>年</small></div><h3>講師資歷</h3><p>邁入第 28 年，超過 4,000 場演講，全網公開零負評。</p></div>
+      <div class="stat"><div class="big"><span data-count="27">27</span><small>年</small></div><h3>講師資歷</h3><p>出道 27 年，超過 6,000 場演講，全網公開零負評。</p></div>
       <div class="stat"><div class="big"><span data-count="3600">3,600</span><small>位</small></div><h3>6 年企業來賓</h3><p>每週持續流動的高品質人脈活水。</p></div>
-      <div class="stat"><div class="big"><span data-count="186">186</span><small>位</small></div><h3>顧問師天團</h3><p>每位皆親自對談、嚴格把關為人處事與道德品格，隨時能為您媒合見面。</p></div>
+      <div class="stat"><div class="big"><span data-count="186">186</span><small>位</small></div><h3>人才軍火庫</h3><p>每位皆親自對話，經過相處才推出來給大家認識。</p></div>
       <div class="stat"><div class="big"><span data-count="477">477</span><small>則</small></div><h3>跨行業成功見證</h3><p>幾乎涵蓋各行各業，不用擔心來這裡沒有前例與發展。</p></div>
     </div>
     <div class="grid2">
@@ -390,7 +404,7 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
       <div>
         <h3>不是名單上的人數，是一位一位聊出來的信任</h3>
         <p class="lead">這 27 年站上講台的每一場，累積的不只是場次，而是一群彼此信任、願意互相成就的人。你加入的，是這張已經運轉多年的信任網。</p>
-        <p style="margin-top:22px"><a class="btn btn-gold" href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">認識 186 位顧問師天團</a></p>
+        <p style="margin-top:22px"><a class="btn btn-gold" href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">認識 186 位人才軍火庫</a></p>
       </div>
     </div>
   </div>
@@ -456,8 +470,8 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
     </div>
     <div class="eco eco3">
       <article><div class="tx"><h3>世界首富下場打球 ＆ 21 點規則</h3><p>就算馬斯克踢足球、川普打高爾夫，球賽規則不會為誰改變；只要精通這套 78 國統一規則（如同標準 88 鍵鋼琴、7-11 標準系統），小規模創業者也能與大企業家平起平坐、越級連結。</p></div></article>
-      <article><div class="tx"><h3>富而有德 × 不抽佣文化</h3><p>我們堅守「在客戶看不見的地方依然守良心」，夥伴之間義務互相推廣、絕不收仲介抽佣（就像去吃牛肉麵絕不向老闆抽成）；每週 30 秒如同在「機場 VIP 室」幫 60 位老闆大腦刷新一次記憶。</p></div></article>
-      <article><div class="tx"><h3>早餐店叫雞蛋的警醒</h3><p>即使你零失誤，老客戶仍會因退休或歇業自然流失，唯有進入活水系統，商機才永不斷流。</p></div></article>
+      <article><div class="tx"><h3>富而有德與高品質曝光</h3><p>我們堅守在客戶看不見的地方，仍然守良心。每週 30 秒，如同在 VIP 機場的 LED 螢幕，將你的資訊精準植入每一位坐在 VIP 室的大老闆。</p></div></article>
+      <article><div class="tx"><h3>關鍵時刻的盟友</h3><p>關鍵時刻，誰會把重要的資源留給你？答案是跟你關係最近、最了解你、最懂你、花最多時間與你相處，以及你更信任的人——他們才是你關鍵時刻的盟友。</p></div></article>
     </div>
     <div class="grid2" style="margin-top:56px">
       <figure class="ph" style="--ar:3/2"><img src="images/bni-trophy.webp" width="1000" height="666" loading="lazy" decoding="async" alt="刻有「一流團隊 冠軍教練」字樣的水晶獎座"><figcaption style="padding:12px 18px 16px;background:#fff;margin:0">BNI「一流團隊・冠軍教練」獎座</figcaption></figure>
@@ -502,17 +516,21 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
 
 <!-- 6 TESTIMONIALS -->
 <section id="proof" data-nav="477 則見證">
-  <div class="wrap grid2">
-    <div>
-      <p class="kicker">477 則跨行業見證</p>
-      <h2 class="rise">擔心你的行業在這裡沒有案例？<span class="gd"><span class="num">477</span> 則真實見證</span>替你證明</h2>
-      <p class="lead">我們整理了全台灣每週一、週四數百場見證分享會精華。只要說出你的專業領域，就能查閱同業或跨業夥伴在系統中得到的具體成果摘要（保護原片隱私，想看完整見證影片歡迎於專訪時向大樹教練洽詢）。</p>
-      <form class="finder" id="finder" role="search" onsubmit="return false">
-        <label for="q">說出你的專業領域</label>
-        <div class="srch"><input id="q" type="search" placeholder="例如：室內設計、企業顧問、講師" autocomplete="off"><button class="btn btn-red" type="submit">查詢見證</button></div>
-        <p class="answer" id="ans" hidden role="status"></p>
-        <p style="font-size:20px;margin-top:16px;color:var(--ink-2)">顧問師天團已涵蓋的領域：</p>
-        <div class="cats">
+  <div class="wrap">
+    <div class="grid2 proof-head">
+      <div>
+        <p class="kicker">跨行業見證</p>
+        <h2 class="rise"><span class="num">477</span> 則<span class="gd">跨行業見證</span></h2>
+        <p class="lead">我們整理了近 5 年來全台灣成功見證分享會的精華。說出你的專業領域，就能查閱同業或跨業夥伴得到的具體成果（保護原片隱私，想看完整影片歡迎於專訪時洽詢大樹教練）。</p>
+      </div>
+      <figure class="ph" style="--ar:16/9"><img data-slot="IMG-011" src="images/IMG-011.webp" width="1000" height="563" loading="lazy" decoding="async" alt="一整面來自不同行業的見證卡片牆"></figure>
+    </div>
+    <form class="finder" id="finder" role="search" onsubmit="return false">
+      <label for="q">說出你的專業領域</label>
+      <div class="srch"><input id="q" type="search" placeholder="例如：室內設計、企業顧問、講師" autocomplete="off"><button class="btn btn-red" type="submit">查詢見證</button></div>
+      <p class="answer" id="ans" hidden role="status"></p>
+      <p style="font-size:20px;margin-top:16px;color:var(--ink-2)">人才軍火庫已涵蓋的領域：</p>
+      <div class="cats">
           <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">AI 與數位轉型</a>
           <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">品牌與商業策略</a>
           <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">教育與人才培育</a>
@@ -520,12 +538,7 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
           <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">財金與風險管理</a>
           <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">永續與產業創新</a>
         </div>
-      </form>
-    </div>
-    <div style="display:grid;gap:22px">
-      <figure class="ph" style="--ar:16/9"><img data-slot="IMG-011" src="images/IMG-011.webp" width="1000" height="563" loading="lazy" decoding="async" alt="一整面來自不同行業的見證卡片牆"></figure>
-      <figure class="ph"><img src="images/club-11th.webp" width="1000" height="750" loading="lazy" decoding="async" alt="海餅乾俱樂部活動現場，桌上擺滿會刊與紀念品"><figcaption style="padding:12px 18px 16px;background:#fff;margin:0">海餅乾俱樂部活動現場</figcaption></figure>
-    </div>
+    </form>
   </div>
 </section>
 
@@ -731,25 +744,32 @@ document.getElementById('brandTop').addEventListener('click', function (e) {
 // 見證查詢：讀 data/witness_index.json（姓名已遮蔽、不含原片）
 (function () {
   var f = document.getElementById('finder'), q = document.getElementById('q'), a = document.getElementById('ans');
-  var list = [], box = document.createElement('div');
-  box.id = 'wres'; box.style.cssText = 'display:grid;gap:14px;margin-top:16px';
+  var list = [], box = document.createElement('div'), hits = [], shown = 0;
+  box.id = 'wres';
   a.parentNode.insertBefore(box, a.nextSibling);
-  fetch('data/witness_index.json?v=1').then(function (r) { return r.ok ? r.json() : []; }).then(function (d) { list = d || []; }).catch(function () {});
+  fetch('data/witness_index.json?v=3').then(function (r) { return r.ok ? r.json() : []; }).then(function (d) { list = d || []; }).catch(function () {});
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function hay(w) { return [w.industry, (w.industry_tags || []).join(' '), w.chapter, w.topic, w.insight_summary, w.personal_story, w.result_highlight].join(' ').toLowerCase(); }
+  function md(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? (+m[2]) + ' 月 ' + (+m[3]) + ' 日・' + m[1] : esc(d); }
+  function card(w) {
+    return '<details><summary><b>' + esc(w.industry) + '</b><span>' + md(w.date) + (w.chapter ? '｜' + esc(w.chapter) : '') + '</span></summary><div class="wd">' +
+      (w.topic ? '<p><b>主題：</b>' + esc(w.topic) + '</p>' : '') +
+      '<p><b>核心觀念：</b>' + esc(w.insight_summary) + '</p>' +
+      (w.result_highlight ? '<p><b>具體成果：</b>' + esc(w.result_highlight) + '</p>' : '') + '</div></details>';
+  }
+  function more() {
+    var b = document.getElementById('wmore'); if (b) b.remove();
+    box.insertAdjacentHTML('beforeend', hits.slice(shown, shown + 20).map(card).join('')); shown += 20;
+    if (shown < hits.length) { box.insertAdjacentHTML('beforeend', '<button type="button" class="btn btn-gold" id="wmore">再看 ' + Math.min(20, hits.length - shown) + ' 則</button>'); document.getElementById('wmore').onclick = more; }
+  }
   f.addEventListener('submit', function (e) {
-    e.preventDefault(); var v = q.value.trim(); a.hidden = false; box.innerHTML = '';
+    e.preventDefault(); var v = q.value.trim(); a.hidden = false; box.innerHTML = ''; shown = 0;
     if (!v) { a.textContent = '先輸入你的專業領域，例如「室內設計」。'; return; }
     var kw = v.toLowerCase().split(/\s+/).filter(Boolean);
-    var hits = list.filter(function (w) { var h = hay(w); return kw.every(function (k) { return h.indexOf(k) > -1; }); });
+    hits = list.filter(function (w) { var h = hay(w); return kw.every(function (k) { return h.indexOf(k) > -1; }); });
     if (!hits.length) { a.textContent = '「' + v + '」目前還沒有直接對應的見證，換個相近的說法試試；大樹教練也會在深度專訪時當面為你查閱。'; return; }
-    a.textContent = '找到 ' + hits.length + ' 則「' + v + '」相關見證' + (hits.length > 6 ? '，先列出前 6 則' : '') + '：';
-    box.innerHTML = hits.slice(0, 6).map(function (w) {
-      return '<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.6">' +
-        '<div style="color:var(--ink-2);font-size:16px">' + esc(w.industry) + '｜' + esc(w.date) + (w.chapter ? '・' + esc(w.chapter) : '') + (w.member ? '・' + esc(w.member) : '') + '</div>' +
-        '<div style="margin-top:6px"><b>核心觀念：</b>' + esc(w.insight_summary) + '</div>' +
-        (w.result_highlight ? '<div style="margin-top:6px"><b>具體成果：</b>' + esc(w.result_highlight) + '</div>' : '') + '</div>';
-    }).join('');
+    a.textContent = '找到 ' + hits.length + ' 則「' + v + '」相關見證，點標題看重點：';
+    more();
   });
 })();
 
