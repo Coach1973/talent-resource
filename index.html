@@ -262,6 +262,11 @@ figcaption{font-size:20px;color:var(--ink-2);margin-top:12px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .badges span{font-size:20px;padding:4px 14px;border-radius:99px;background:#FFF4DB;color:#6E4A0E}
 .badges span.r{background:var(--red);color:#fff}
+.sched{margin:0 0 24px;padding:18px 20px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.sched .st{font-family:var(--serif);font-size:21px;font-weight:900;color:var(--red);margin-bottom:10px}
+.sched ul{list-style:none;display:grid;gap:8px}
+.sched li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:20px;line-height:1.6;color:var(--ink)}
+.sched li b{display:inline-block;min-width:3.2em;color:var(--gold-text);font-weight:700}
 form{display:grid;gap:18px}
 .f label{display:block;font-size:20px;font-weight:700;margin-bottom:6px}
 .f label em{font-style:normal;color:var(--red);margin-left:4px}
@@ -584,6 +589,15 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
         <p class="lbl">選項 A</p>
         <h3>報名 30 分鐘線上說明座談會</h3>
         <div class="badges"><span class="r">免費</span><span>聽懂整套世界級打法</span><span>現場開放預約專訪</span></div>
+        <div class="sched" aria-label="線上說明座談會場次時間">
+          <p class="st">線上說明座談會場次時間</p>
+          <ul>
+            <li><b>週四</b><span>晚上 7:30（19:30）</span></li>
+            <li><b>週五</b><span>下午 3:00（15:00）</span></li>
+            <li><b>週六</b><span>下午 3:00（15:00）</span></li>
+            <li><b>週日</b><span>下午 3:00（15:00）、晚上 7:30（19:30）</span></li>
+          </ul>
+        </div>
         <form id="signup" data-works-form="talent-resource" novalidate>
           <div class="f"><label for="f-name">姓名<em>必填</em></label><input id="f-name" name="name" autocomplete="name" required><p class="err">請留下你的姓名，我們好稱呼你。</p></div>
           <div class="row2">
@@ -604,6 +618,16 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
               <option>30 分鐘線上說明座談會</option>
               <option>說明座談會＋想預約深度專訪</option>
             </select></div>
+          <div class="f"><label for="f-slot">想參加的說明會場次</label>
+            <select id="f-slot" name="session_time">
+              <option value="">請選擇場次時間</option>
+              <option>週四 晚上 7:30（19:30）</option>
+              <option>週五 下午 3:00（15:00）</option>
+              <option>週六 下午 3:00（15:00）</option>
+              <option>週日 下午 3:00（15:00）</option>
+              <option>週日 晚上 7:30（19:30）</option>
+              <option>以上時段暫不克參加，請另行通知</option>
+            </select></div>
           <div class="f"><label for="f-src">從哪裡知道這個計畫</label>
             <select id="f-src" name="source">
               <option value="">請選擇</option><option>大樹教練本人邀請</option><option>朋友推薦</option><option>LINE 群組</option><option>Facebook</option><option>其他</option>
@@ -614,7 +638,7 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
         </form>
         <div class="done" id="done" role="status" tabindex="-1">
           <h4>謝謝你，報名已收到！</h4>
-          <p>下一步：我們會透過 LINE、手機或 Email 和你聯繫，告訴你最近一場說明座談會的時間與線上連結。你的才華，值得被更多人看見。</p>
+          <p>下一步：我們會透過 LINE、手機或 Email 和你聯繫，確認你選擇的說明座談會場次並傳送線上會議連結。你的才華，值得被更多人看見。</p>
         </div>
       </div>
       <div class="opt b">
