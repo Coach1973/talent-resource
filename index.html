@@ -5,7 +5,7 @@
 <script>(function(w){var own=Object.prototype.hasOwnProperty;function make(){var m=new Map();var api={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m['delete'](String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());i=Number(i)>>>0;return i<a.length?a[i]:null}};function mine(p){return typeof p==='string'&&!own.call(api,p)&&p!=='length'&&!(p in Object.prototype)}return new Proxy({},{get:function(o,p){if(p==='length')return m.size;if(typeof p==='string'&&own.call(api,p))return api[p];if(mine(p)&&m.has(p))return m.get(p);return Reflect.get(o,p)},set:function(o,p,v){if(typeof p==='string'){m.set(p,String(v));return true}return Reflect.set(o,p,v)},has:function(o,p){return mine(p)&&m.has(p)||typeof p==='string'&&own.call(api,p)||p==='length'||p in o},deleteProperty:function(o,p){if(mine(p))m['delete'](p);else if(typeof p!=='string')delete o[p];return true},ownKeys:function(o){return Array.from(m.keys()).concat(Reflect.ownKeys(o))},getOwnPropertyDescriptor:function(o,p){if(mine(p)&&m.has(p))return{value:m.get(p),writable:true,enumerable:true,configurable:true};return Reflect.getOwnPropertyDescriptor(o,p)},defineProperty:function(o,p,d){if(typeof p!=='string')return Reflect.defineProperty(o,p,d);if('get' in d||'set' in d||d.configurable===false)return false;m.set(p,String(d.value));return true},preventExtensions:function(){return false}})}['localStorage','sessionStorage'].forEach(function(n){try{var s=w[n];s.length;return}catch(e){}try{var v=make();Object.defineProperty(w,n,{configurable:true,enumerable:true,get:function(){return v}})}catch(e){}});try{var c=document.currentScript;if(c&&c.parentNode)c.parentNode.removeChild(c)}catch(e){}})(window);</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>你有才華，我有資源｜大樹教練 線上 AI 商務團隊招募計畫</title>
-<meta name="description" content="大樹教練出道 27 年零負評 × 186 位人才軍火庫 × 477 則真實見證。參加 線上說明座談會，或直接預約 30 分鐘深度專訪。">
+<meta name="description" content="大樹教練出道 27 年零負評 × 186 位人才軍火庫 × 477 則真實見證。參加線上說明座談會，或直接預約 30 分鐘深度專訪。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="你有才華，我有資源。｜線上 AI 商務團隊招募計畫">
 <meta property="og:description" content="就算你自認為是小人物，你依然是這個世界的大禮物。大樹教練發起的線上 AI 商務團隊招募計畫。">
@@ -365,7 +365,7 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
         <cite>— 大樹教練</cite>
       </blockquote>
       <div class="ctas">
-        <a class="btn btn-red" href="#join">參加 線上說明座談會</a>
+        <a class="btn btn-red" href="#join">參加線上說明座談會</a>
         <a class="btn btn-gold" href="https://event.bymyway.com/curated/team-invite-muse/" target="_blank" rel="noopener">直接預約 30 分鐘深度專訪</a>
       </div>
     </div>
@@ -587,10 +587,10 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
     <div class="opts">
       <div class="opt a">
         <p class="lbl">選項 A</p>
-        <h3>報名 線上說明座談會</h3>
+        <h3>報名線上說明座談會</h3>
         <div class="badges"><span class="r">免費</span><span>聽懂整套世界級打法</span><span>現場開放預約專訪</span></div>
         <div class="sched" aria-label="線上說明座談會場次時間">
-          <p class="st">每週二、四晚上 8 點，線上見</p>
+          <p class="st">每週二、四<span class="nw">晚上 8 點</span></p>
           <ul id="slotList">
             <li><b>1/5（二）</b><span>晚上 8:00–9:00</span></li>
             <li><b>1/7（四）</b><span>晚上 8:00–9:00</span></li>
