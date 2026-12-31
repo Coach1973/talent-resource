@@ -590,7 +590,7 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
         <h3>報名線上說明座談會</h3>
         <div class="badges"><span class="r">免費</span><span>聽懂整套世界級打法</span><span>現場開放預約專訪</span></div>
         <div class="sched" aria-label="線上說明座談會場次時間">
-          <p class="st">每週二、四<span class="nw">晚上 8 點</span></p>
+          <p class="st" id="slotRule">每週二、四<span class="nw">晚上 8 點</span></p>
           <ul id="slotList">
             <li><b>1/5（二）</b><span>晚上 8:00–9:00</span></li>
             <li><b>1/7（四）</b><span>晚上 8:00–9:00</span></li>
@@ -686,18 +686,25 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
   <a class="btn btn-gold" href="https://event.bymyway.com/curated/team-invite-muse/" target="_blank" rel="noopener">預約深度專訪</a>
 </div>
 
+<script>document.write('<script src="https://event.bymyway.com/curated/online-seminar/schedule.js?v='+Math.floor(Date.now()/600000)+'"><\/script>')</script>
 <script>
-/* 場次自動推算：每週二、四 20:00–21:00（台北時間），規則跟 curated/online-seminar 一致；改場次或休假時兩頁一起改 */
+/* 場次跟著「世界級打法線上座談會」走：時間表唯一來源＝online-seminar/schedule.js，這頁不另外寫時間 */
 (function () {
-  var OFF = ['2026-12-31'], WEEK = '日一二三四五六', H8 = 288e5, DAY = 864e5, out = [];
+  var S = window.SEMINAR || { days: [2, 4], start: '20:00', end: '21:00', off: ['2026-12-31'] };
+  var WEEK = '日一二三四五六', H8 = 288e5, DAY = 864e5, out = [];
+  function mins(s) { var a = s.split(':'); return +a[0] * 60 + +a[1]; }
+  function part(s) { var h = +s.split(':')[0]; return h >= 18 ? '晚上' : h >= 12 ? '下午' : '上午'; }
+  function clock(s) { var a = s.split(':'); return ((+a[0] + 11) % 12 + 1) + ':' + a[1]; }
+  var time = part(S.start) + ' ' + clock(S.start) + '–' + clock(S.end);
   var d = new Date(Date.now() + H8); d.setUTCHours(0, 0, 0, 0);
-  while (out.length < 2) {
-    var w = d.getUTCDay(), end = d.getTime() + 21 * 36e5 - H8;
-    if ((w === 2 || w === 4) && OFF.indexOf(d.toISOString().slice(0, 10)) < 0 && end > Date.now()) out.push((d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + WEEK[w] + '）');
+  for (var n = 0; out.length < 2 && n < 366; n++) {
+    var end = d.getTime() + mins(S.end) * 6e4 - H8;
+    if (S.days.indexOf(d.getUTCDay()) >= 0 && S.off.indexOf(d.toISOString().slice(0, 10)) < 0 && end > Date.now()) out.push((d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + WEEK[d.getUTCDay()] + '）');
     d = new Date(d.getTime() + DAY);
   }
-  var li = document.querySelectorAll('#slotList li b'), op = document.querySelectorAll('[data-slot-opt]');
-  out.forEach(function (s, i) { li[i].textContent = s; op[i].textContent = s + '晚上 8:00–9:00'; });
+  var li = document.querySelectorAll('#slotList li'), op = document.querySelectorAll('[data-slot-opt]');
+  out.forEach(function (s, i) { li[i].querySelector('b').textContent = s; li[i].querySelector('span').textContent = time; op[i].textContent = s + time; });
+  document.getElementById('slotRule').innerHTML = '每週' + S.days.map(function (x) { return WEEK[x]; }).join('、') + '<span class="nw">' + part(S.start) + ' ' + clock(S.start).replace(':00', ' 點') + '</span>';
 })();
 </script>
 <script>
