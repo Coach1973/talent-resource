@@ -5,7 +5,7 @@
 <script>(function(w){var own=Object.prototype.hasOwnProperty;function make(){var m=new Map();var api={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m['delete'](String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());i=Number(i)>>>0;return i<a.length?a[i]:null}};function mine(p){return typeof p==='string'&&!own.call(api,p)&&p!=='length'&&!(p in Object.prototype)}return new Proxy({},{get:function(o,p){if(p==='length')return m.size;if(typeof p==='string'&&own.call(api,p))return api[p];if(mine(p)&&m.has(p))return m.get(p);return Reflect.get(o,p)},set:function(o,p,v){if(typeof p==='string'){m.set(p,String(v));return true}return Reflect.set(o,p,v)},has:function(o,p){return mine(p)&&m.has(p)||typeof p==='string'&&own.call(api,p)||p==='length'||p in o},deleteProperty:function(o,p){if(mine(p))m['delete'](p);else if(typeof p!=='string')delete o[p];return true},ownKeys:function(o){return Array.from(m.keys()).concat(Reflect.ownKeys(o))},getOwnPropertyDescriptor:function(o,p){if(mine(p)&&m.has(p))return{value:m.get(p),writable:true,enumerable:true,configurable:true};return Reflect.getOwnPropertyDescriptor(o,p)},defineProperty:function(o,p,d){if(typeof p!=='string')return Reflect.defineProperty(o,p,d);if('get' in d||'set' in d||d.configurable===false)return false;m.set(p,String(d.value));return true},preventExtensions:function(){return false}})}['localStorage','sessionStorage'].forEach(function(n){try{var s=w[n];s.length;return}catch(e){}try{var v=make();Object.defineProperty(w,n,{configurable:true,enumerable:true,get:function(){return v}})}catch(e){}});try{var c=document.currentScript;if(c&&c.parentNode)c.parentNode.removeChild(c)}catch(e){}})(window);</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>你有才華，我有資源｜大樹教練 線上 AI 商務團隊招募計畫</title>
-<meta name="description" content="大樹教練出道 27 年零負評 × 186 位人才軍火庫 × 477 則真實見證。參加 30 分鐘線上說明座談會，或直接預約 30 分鐘深度專訪。">
+<meta name="description" content="大樹教練出道 27 年零負評 × 186 位人才軍火庫 × 477 則真實見證。參加 線上說明座談會，或直接預約 30 分鐘深度專訪。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="你有才華，我有資源。｜線上 AI 商務團隊招募計畫">
 <meta property="og:description" content="就算你自認為是小人物，你依然是這個世界的大禮物。大樹教練發起的線上 AI 商務團隊招募計畫。">
@@ -365,7 +365,7 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
         <cite>— 大樹教練</cite>
       </blockquote>
       <div class="ctas">
-        <a class="btn btn-red" href="#join">參加 30 分鐘線上說明座談會</a>
+        <a class="btn btn-red" href="#join">參加 線上說明座談會</a>
         <a class="btn btn-gold" href="https://event.bymyway.com/curated/team-invite-muse/" target="_blank" rel="noopener">直接預約 30 分鐘深度專訪</a>
       </div>
     </div>
@@ -569,7 +569,7 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
     <p class="kicker">常見問題</p>
     <h2 class="rise">報名之前，<span class="gd">你可能想先知道</span></h2>
     <div class="list">
-      <details open><summary>參加說明座談會要收費嗎？</summary><p>不用。30 分鐘線上說明座談會免費參加，你會聽懂整套世界級打法，現場也開放預約深度專訪。</p></details>
+      <details open><summary>參加說明座談會要收費嗎？</summary><p>不用。線上說明座談會免費參加，你會聽懂整套世界級打法，現場也開放預約深度專訪。</p></details>
       <details><summary>要到現場嗎？我不在台南或台中可以參加嗎？</summary><p>可以。本計畫是「全線上 AI 分會」，不受地域限制，在家就能參加。若您位於台南或台中且偏好實體見面，我們也樂意為您轉介至最合適的在地實體分會。</p></details>
       <details><summary>一定要加入核心團隊嗎？</summary><p>不一定。除了每週見面一次的核心軌道，也有彈性軌道：暫不進核心團隊也沒關係，優秀人才可以成為外部資源夥伴／顧問師庫，在恰當時機合作。</p></details>
       <details><summary>深度專訪會談什麼？要準備什麼？</summary><p>30 分鐘一對一，大樹教練會深度聽懂你的才華與特色，才能把對的客戶、對的隊友與對的伯樂接到你身邊。帶著你的專業與想法來就好。</p></details>
@@ -587,13 +587,13 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
     <div class="opts">
       <div class="opt a">
         <p class="lbl">選項 A</p>
-        <h3>報名 30 分鐘線上說明座談會</h3>
+        <h3>報名 線上說明座談會</h3>
         <div class="badges"><span class="r">免費</span><span>聽懂整套世界級打法</span><span>現場開放預約專訪</span></div>
         <div class="sched" aria-label="線上說明座談會場次時間">
-          <p class="st">近期線上說明座談會場次時間</p>
-          <ul>
-            <li><b>12/20（日）</b><span>下午 3:00（15:00）</span></li>
-            <li><b>12/21（一）</b><span>下午 3:00（15:00）</span></li>
+          <p class="st">每週二、四晚上 8 點，線上見</p>
+          <ul id="slotList">
+            <li><b>1/5（二）</b><span>晚上 8:00–9:00</span></li>
+            <li><b>1/7（四）</b><span>晚上 8:00–9:00</span></li>
           </ul>
         </div>
         <form id="signup" data-works-form="talent-resource" novalidate>
@@ -613,14 +613,14 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
             </select></div>
           <div class="f"><label for="f-item">想參加的項目</label>
             <select id="f-item" name="item">
-              <option>30 分鐘線上說明座談會</option>
+              <option>線上說明座談會</option>
               <option>說明座談會＋想預約深度專訪</option>
             </select></div>
           <div class="f"><label for="f-slot">想參加的說明會場次</label>
             <select id="f-slot" name="session_time">
               <option value="">請選擇場次時間</option>
-              <option>12/20（日）下午 3:00（15:00）</option>
-              <option>12/21（一）下午 3:00（15:00）</option>
+              <option data-slot-opt>1/5（二）晚上 8:00–9:00</option>
+              <option data-slot-opt>1/7（四）晚上 8:00–9:00</option>
               <option>以上時段暫不克參加，請另行通知</option>
             </select></div>
           <div class="f"><label for="f-src">從哪裡知道這個計畫</label>
@@ -657,7 +657,7 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
       <div>
         <div class="edm-card"><img src="edm/edm-horizontal.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="橫式邀請海報：你有才華，我有資源"><a class="btn btn-gold" href="edm/edm-horizontal.webp" download="大樹教練-招募計畫-橫式.jpg">下載橫式（Facebook、簡報）</a></div>
         <div class="share">
-          <p id="shareText">「就算你自認為是小人物，你依然是這個世界的大禮物。」大樹教練發起的線上 AI 商務團隊招募計畫，30 分鐘線上說明座談會免費參加：https://event.bymyway.com/curated/talent-resource/</p>
+          <p id="shareText">「就算你自認為是小人物，你依然是這個世界的大禮物。」大樹教練發起的線上 AI 商務團隊招募計畫，線上說明座談會免費參加：https://event.bymyway.com/curated/talent-resource/</p>
           <div class="btns"><button class="btn btn-red" type="button" id="shareBtn">分享這一頁</button><button class="btn btn-gold" type="button" id="copyBtn">複製邀請文字</button></div>
           <p class="msg" id="shareMsg" role="status"></p>
         </div>
@@ -686,6 +686,20 @@ footer .disc{margin-top:18px;color:#D9CBB4;font-size:20px}
   <a class="btn btn-gold" href="https://event.bymyway.com/curated/team-invite-muse/" target="_blank" rel="noopener">預約深度專訪</a>
 </div>
 
+<script>
+/* 場次自動推算：每週二、四 20:00–21:00（台北時間），規則跟 curated/online-seminar 一致；改場次或休假時兩頁一起改 */
+(function () {
+  var OFF = ['2026-12-31'], WEEK = '日一二三四五六', H8 = 288e5, DAY = 864e5, out = [];
+  var d = new Date(Date.now() + H8); d.setUTCHours(0, 0, 0, 0);
+  while (out.length < 2) {
+    var w = d.getUTCDay(), end = d.getTime() + 21 * 36e5 - H8;
+    if ((w === 2 || w === 4) && OFF.indexOf(d.toISOString().slice(0, 10)) < 0 && end > Date.now()) out.push((d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + WEEK[w] + '）');
+    d = new Date(d.getTime() + DAY);
+  }
+  var li = document.querySelectorAll('#slotList li b'), op = document.querySelectorAll('[data-slot-opt]');
+  out.forEach(function (s, i) { li[i].textContent = s; op[i].textContent = s + '晚上 8:00–9:00'; });
+})();
+</script>
 <script>
 document.documentElement.classList.add('js');
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
